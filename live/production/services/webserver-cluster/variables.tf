@@ -13,7 +13,7 @@ variable "create_dns_record" {
 variable "domain_name" {
   description = "FQDN for Route53 when create_dns_record is true."
   type        = string
-  default     = "prod-horacio-app.example.com"
+  default     = "prod-horacio-app.sproduction.com"
 
   validation {
     condition     = !var.create_dns_record || length(trimspace(var.domain_name)) > 0
@@ -24,7 +24,7 @@ variable "domain_name" {
 variable "route53_zone_name" {
   description = "Hosted zone name for Route53 lookup (e.g. example.com)."
   type        = string
-  default     = "prod-api.example.com"
+  default     = "sproduction.com"
 
   validation {
     condition     = !var.create_dns_record || length(trimspace(var.route53_zone_name)) > 0
@@ -49,4 +49,10 @@ variable "alert_email" {
   type        = string
   default = "horace.djousse@yahoo.com"
   sensitive = true
+}
+
+variable "server_template_version" {
+  description = "EC2 instance type for the cluster"
+  type        = string
+  default = "v0.0.2"
 }

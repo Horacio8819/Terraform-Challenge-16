@@ -19,7 +19,7 @@ module "webserver_cluster" {
   project_name = var.project_name
   team_name = var.team_name
   alert_email = var.alert_email
-  server_template_version = "v1.0.0"
+  server_template_version = var.server_template_version
   public_subnets = {
     a = "172.31.108.0/24"
     b = "172.31.109.0/24"
